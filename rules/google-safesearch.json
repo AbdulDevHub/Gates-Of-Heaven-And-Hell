@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "transform": { "queryTransform": { "addOrReplaceParams": [{ "key": "safe", "value": "active" }] } } }
+    },
+    "condition": {
+      "regexFilter": "^https?://([a-z0-9-]+\\.)*google\\.com/search\\?",
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  }
+]

@@ -38,10 +38,21 @@
     "192": "icons/icon192.png",
     "512": "icons/icon512.png"
   },
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "googleSafeSearch", "enabled": true, "path": "rules/google-safesearch.json" }
+    ]
+  },
   "content_scripts": [
     {
       "matches": ["*://*.youtube.com/*"],
       "js": ["scripts/rules-engine.js", "scripts/content-youtube.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://*.google.com/search*"],
+      "js": ["scripts/content-google.js"],
       "run_at": "document_start",
       "all_frames": false
     }

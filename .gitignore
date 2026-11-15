@@ -15,3 +15,6 @@ bookOfLinks.jsonc
 *.crx
 *.pem
 *.zip
+
+# Chrome writes this when it indexes the static DNR ruleset
+_metadata/

@@ -69,6 +69,10 @@ declarativeNetRequest dynamic rules (live rules only: not paused, schedule on)
 ### YouTube interceptor — `scripts/content-youtube.js`
 - Keeps a cached copy of the rules and catches gated `/results` search submits synchronously.
 
+### Google SafeSearch — `rules/google-safesearch.json`, `scripts/content-google.js`
+- Static DNR ruleset: every `*.google.com/search?` main/sub-frame request is redirected with `safe=active` (addOrReplace, so `safe=off` is overridden; no loop since the URL is unchanged on the second pass). Always on, no setting.
+- Backup content script (document_start + MutationObserver) clicks the `[role=button][data-key="filter"][aria-pressed="false"]` chip once per element if Google still shows it un-pressed.
+
 ### Incognito
 - `"incognito": "split"`: incognito windows get their own extension instance.
 
