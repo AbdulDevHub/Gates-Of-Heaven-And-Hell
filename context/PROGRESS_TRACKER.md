@@ -30,7 +30,7 @@ v2.1.0, loaded unpacked (not on the Chrome Web Store). All features below workin
 
 ### 2026-12-05
 - Feature: Settings toggle to turn Google SafeSearch off (`settings.safeSearch`, default on; included in JSONC export/import). Instant, no cooldown.
-- Privacy cleanup (repo is public): removed screenshots that showed personal rules (tester, quick add, crossroads, popup) and an old Hell gate shot with a personal note, and replaced personal/NSFW test words and a personal site with neutral examples. Rewrote all git history with `git filter-repo` so none of it survives; retake screenshots is a to-do.
+- Privacy cleanup (repo is public): removed screenshots that showed personal rules (tester, quick add, crossroads, popup) and an old Hell gate shot with a personal note, and replaced personal and unsafe test words and a personal site with neutral examples. Rewrote all git history with `git filter-repo` so none of it survives; retake screenshots is a to-do. Added privacy rules to AGENTS.md (Boundaries) and `tests/privacy.test.js` (hashed word list, runs with Verify).
 
 ### 2026-11-15
 - Feature: always-on Google SafeSearch. Static DNR rule `rules/google-safesearch.json` adds `safe=active` before the request (invisible), and `scripts/content-google.js` presses the "Filter" chip as a backup. No setting (user's choice). Verified in Playwright against mocked Google pages: one request, no loop, `safe=off` overridden, Blocked/Pause gates on search still win.
