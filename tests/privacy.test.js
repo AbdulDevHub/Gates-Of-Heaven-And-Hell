@@ -1,6 +1,6 @@
-// Fails if any committed text file contains an unsafe or personal word, so
-// the owner's private rule list can't leak into code, tests or docs (the repo
-// is public). Words are stored only as SHA-256 hashes; to guard a new word,
+// Fails if any committed text file contains an unsafe or personal word. It
+// protects every contributor from accidentally sharing their own private rule
+// list, notes or browsing in code, tests or docs (the repo is public). Words are stored only as SHA-256 hashes; to guard a new word,
 // add its hash (node -e "console.log(require('crypto').createHash('sha256').update('word').digest('hex'))").
 // Images aren't checked: see the screenshot rule in AGENTS.md.
 const test = require('node:test');
