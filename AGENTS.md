@@ -39,6 +39,7 @@ Manifest V3 Chrome extension (v2.1.0) that blocks sites with `declarativeNetRequ
 
 ## Boundaries
 - Never commit `bookOfLinks.jsonc` or `bookOfLinks.export*.jsonc` (personal rule lists).
+- **Extra private repo: do a full privacy check of everything before each push.**
 - **The repo is public; everyone's rules are private.** These rules protect every contributor (the maintainer included) from sharing personal things by accident. Nothing from anyone's own rule list, notes, gate messages, stats or browsing may appear in any committed file: code, tests, docs, examples, commit messages or images. Use neutral, safe-for-work placeholders only (`youtube.com`, `reddit.com`, `news.example.com`, words like `news`, `art`, `cats`).
 - Screenshots: take them only in a fresh Playwright profile seeded with neutral demo rules, never in anyone's everyday browser profile or with `bookOfLinks.jsonc` loaded. Open and look at every image (all visible text: rule lists, notes, tester results, popup passes, toasts) before staging it.
 - `tests/privacy.test.js` fails if any text file contains a word from a hashed list of unsafe or personal words. When a new personal word needs guarding, add its SHA-256 hash there, never the word itself. It can't read images; the screenshot rule above covers those.
