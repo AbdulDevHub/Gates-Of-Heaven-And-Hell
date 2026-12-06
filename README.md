@@ -9,9 +9,9 @@
 
 It's a site blocker, distraction blocker and focus tool for people who have tried the one-click kind and know how quickly it gets switched off.
 
-| The Hell gate (blocked sites) | The crossroads (Pause & Think) |
+| The Hell gate (blocked sites) | Walking away |
 |---|---|
-| ![The Hell gate: an iron portcullis over a fire-lit pit, with no way through](docs/screenshots/gate-hell.png) | ![The Pause & Think crossroads: turn back through the Heaven gate or wait to go through](docs/screenshots/gate-pause.png) |
+| ![The Hell gate: an iron portcullis over a fire-lit pit, with no way through](docs/screenshots/gate-hell.png) | ![The Heaven gate: golden light and an affirmation after turning back](docs/screenshots/gate-heaven.png) |
 
 ## Project Overview
 
@@ -49,13 +49,7 @@ Everything lives in Chrome's local storage on your machine. No accounts, no serv
 
 ## Screenshots
 
-| Rule Book with the URL tester | Journey dashboard |
-|---|---|
-| ![Rule Book showing the URL tester explaining why a site is not gated](docs/screenshots/rulebook-tester.png) | ![Journey tab with stat tiles and a 30-day chart of gates held and slips](docs/screenshots/rulebook-journey.png) |
-
-| Walking away | Toolbar popup |
-|---|---|
-| ![The Heaven gate: golden light and an affirmation after turning back](docs/screenshots/gate-heaven.png) | ![Toolbar popup showing the current site's status, quick actions and open passes](docs/screenshots/popup.png) |
+![Journey tab with stat tiles and a 30-day chart of gates held and slips](docs/screenshots/rulebook-journey.png)
 
 ## Install
 

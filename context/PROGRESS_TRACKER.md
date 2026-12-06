@@ -20,6 +20,7 @@ v2.1.0, loaded unpacked (not on the Chrome Web Store). All features below workin
 - Nothing active.
 
 ## Next steps
+- [ ] Retake screenshots with neutral example rules only (e.g. `youtube.com`, `reddit.com`, `news.example.com`; no personal rules, notes or stats): Pause & Think crossroads, Rule Book with the URL tester, Rule Book quick add, toolbar popup. Put them back in `docs/screenshots/` and the README.
 - [ ] Upload `docs/social-preview.png` as the repo's social preview (GitHub Settings → General; no API).
 - [ ] Chrome Web Store listing (privacy policy page, store screenshots from `docs/screenshots/`).
 - [ ] Optional `chrome.storage.sync` for non-locked rules (locks stay local).
@@ -29,6 +30,7 @@ v2.1.0, loaded unpacked (not on the Chrome Web Store). All features below workin
 
 ### 2026-12-05
 - Feature: Settings toggle to turn Google SafeSearch off (`settings.safeSearch`, default on; included in JSONC export/import). Instant, no cooldown.
+- Privacy cleanup (repo is public): removed screenshots that showed personal rules (tester, quick add, crossroads, popup) and an old Hell gate shot with a personal note, and replaced personal/NSFW test words and a personal site with neutral examples. Rewrote all git history with `git filter-repo` so none of it survives; retake screenshots is a to-do.
 
 ### 2026-11-15
 - Feature: always-on Google SafeSearch. Static DNR rule `rules/google-safesearch.json` adds `safe=active` before the request (invisible), and `scripts/content-google.js` presses the "Filter" chip as a backup. No setting (user's choice). Verified in Playwright against mocked Google pages: one request, no loop, `safe=off` overridden, Blocked/Pause gates on search still win.
