@@ -4,6 +4,7 @@
 // Google still renders its "Filter" (SafeSearch) chip un-pressed, press it the
 // instant it appears. Runs at document_start and watches with a
 // MutationObserver, since Google re-renders results without full reloads.
+// Does nothing when settings.safeSearch is off.
 
 const SELECTOR = '[role="button"][data-key="filter"][aria-pressed="false"]';
 const pressed = new WeakSet(); // press each chip once, so un-pressing it by hand sticks
@@ -16,5 +17,8 @@ function tryPress() {
   }
 }
 
-new MutationObserver(tryPress).observe(document.documentElement, { childList: true, subtree: true });
-tryPress();
+chrome.storage.local.get('settings').then(({ settings }) => {
+  if (settings && settings.safeSearch === false) return;
+  new MutationObserver(tryPress).observe(document.documentElement, { childList: true, subtree: true });
+  tryPress();
+});

@@ -23,7 +23,7 @@ Most website blockers fail because turning them off takes one click in a weak mo
 - **Turning a block off** means writing why, waiting through a cooldown (30 minutes by default) and confirming again. You choose how long the pause lasts and it resumes on its own. Rules can also be **locked** until Friday evening so they can't be touched at all.
 - **Walking away** (the button, or just closing the tab) counts as a gate held. **Every rule keeps its own streak**, shown right on its gate, so one slip on one site doesn't wipe the rest. The Journey tab digs into a year of data.
 - **Exceptions** (one useful page on a blocked site) always win.
-- **Google results are always filtered**: SafeSearch is switched on before the search page loads, so there's nothing to click (and nothing to turn off).
+- **Google results are filtered**: SafeSearch is switched on before the search page loads, so there's nothing to click. It's on by default and can be turned off in Settings.
 
 Everything lives in Chrome's local storage on your machine. No accounts, no servers, no tracking.
 

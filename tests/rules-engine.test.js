@@ -311,3 +311,9 @@ test('clearStats undoes the last hour, today, or everything', () => {
   assert.deepEqual(all.rules, {});
   assert.equal(all.since, st.since);
 });
+
+test('safeSearch defaults on and round-trips when turned off', () => {
+  assert.equal(S.mergeSettings({}).safeSearch, true);
+  const text = S.serializeRuleBook({ blocked: [], pauseAndThink: [], excluded: [] }, { safeSearch: false }, 0);
+  assert.equal(S.importableSettings(S.parseRuleBook(text).settings).safeSearch, false);
+});

@@ -144,8 +144,18 @@ function redirectTo(page, ruleId) {
   return { type: "redirect", redirect: { regexSubstitution: `${base}?ruleId=${encodeURIComponent(ruleId)}&url=\\1` } }
 }
 
+// The static SafeSearch ruleset follows its setting. Chrome re-enables it on
+// every extension update, so each rebuild re-checks it.
+async function syncSafeSearch(settings) {
+  const id = "googleSafeSearch"
+  const on = (await chrome.declarativeNetRequest.getEnabledRulesets()).includes(id)
+  if (on === settings.safeSearch) return
+  await chrome.declarativeNetRequest.updateEnabledRulesets(settings.safeSearch ? { enableRulesetIds: [id] } : { disableRulesetIds: [id] })
+}
+
 async function doRebuildDnrRules() {
   const state = await getState()
+  await syncSafeSearch(state.settings).catch((err) => console.error(LOG, "SafeSearch toggle failed:", err))
   const now = Date.now()
   const candidates = []
 
@@ -237,6 +247,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
   // lastActiveAt bumps on every tab event; only a change in WHICH passes
   // exist should touch DNR.
   if (changes.pauseSessions && sessionFingerprint(changes.pauseSessions.oldValue) !== sessionFingerprint(changes.pauseSessions.newValue)) {
+    rebuild = true
+  }
+  if (changes.settings && SH.mergeSettings(changes.settings.oldValue).safeSearch !== SH.mergeSettings(changes.settings.newValue).safeSearch) {
     rebuild = true
   }
   if (rebuild) rebuildDnrRules()

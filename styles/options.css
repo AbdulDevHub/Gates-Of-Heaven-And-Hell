@@ -160,7 +160,7 @@ code { font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; color: var(--
 
 /* Tiles and charts share the bento gap instead of the wider section gap. */
 .sound-check { margin-top: 0.6rem; }
-.sound-check input { accent-color: var(--gold); }
+.check input { accent-color: var(--gold); }
 .journey-body { display: flex; flex-direction: column; gap: 0.85rem; }
 
 /* ---------------------------------------------------------------- */

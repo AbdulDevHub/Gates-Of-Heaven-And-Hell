@@ -21,6 +21,7 @@
     grid.querySelectorAll('input[name="reminderStyle"]').forEach((r) => { r.checked = r.value === settings.reminderStyle; });
     for (const name of FIELDS) field(name).value = settings[name];
     field('soundEffects').checked = settings.soundEffects;
+    field('safeSearch').checked = settings.safeSearch;
     cooldownInput.value = settings.pendingCooldown ? settings.pendingCooldown.minutes : settings.blockedCooldownMinutes;
     updateVisibility();
     updateCooldownStatus();
@@ -52,6 +53,7 @@
     const next = Object.assign({}, settings);
     if (t.name === 'reminderStyle') next.reminderStyle = t.value;
     else if (t.name === 'soundEffects') { next.soundEffects = t.checked; if (t.checked) Sfx.play('chime', { force: true }); }
+    else if (t.name === 'safeSearch') next.safeSearch = t.checked;
     else if (FIELDS.includes(t.name)) next[t.name] = t.type === 'number' ? Number(t.value) : t.value;
     else return;
     updateVisibility();

@@ -70,8 +70,8 @@ declarativeNetRequest dynamic rules (live rules only: not paused, schedule on)
 - Keeps a cached copy of the rules and catches gated `/results` search submits synchronously.
 
 ### Google SafeSearch — `rules/google-safesearch.json`, `scripts/content-google.js`
-- Static DNR ruleset: every `*.google.com/search?` main/sub-frame request is redirected with `safe=active` (addOrReplace, so `safe=off` is overridden; no loop since the URL is unchanged on the second pass). Always on, no setting.
-- Backup content script (document_start + MutationObserver) clicks the `[role=button][data-key="filter"][aria-pressed="false"]` chip once per element if Google still shows it un-pressed.
+- Static DNR ruleset: every `*.google.com/search?` main/sub-frame request is redirected with `safe=active` (addOrReplace, so `safe=off` is overridden; no loop since the URL is unchanged on the second pass). On by default; `settings.safeSearch: false` disables the ruleset (`syncSafeSearch`, run inside each DNR rebuild because Chrome re-enables static rulesets on extension update).
+- Backup content script (document_start + MutationObserver) clicks the `[role=button][data-key="filter"][aria-pressed="false"]` chip once per element if Google still shows it un-pressed (skipped when the setting is off).
 
 ### Incognito
 - `"incognito": "split"`: incognito windows get their own extension instance.

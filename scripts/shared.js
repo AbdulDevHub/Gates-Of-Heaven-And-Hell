@@ -18,7 +18,8 @@
     blockedCooldownMinutes: 30, // wait before a Blocked rule can be paused
     pendingCooldown: null, // { minutes, effectiveAt }: a staged shorter cooldown
     minutesPerGate: 10, // estimate of time reclaimed per gate held
-    soundEffects: true // gate sounds (synthesized, no audio files)
+    soundEffects: true, // gate sounds (synthesized, no audio files)
+    safeSearch: true // force Google SafeSearch
   };
 
   const LIMITS = {
@@ -41,6 +42,7 @@
     if (!['universal', 'faith'].includes(s.reminderStyle)) s.reminderStyle = 'universal';
     if (!['activity', 'fixed', 'endOfDay'].includes(s.passMode)) s.passMode = 'activity';
     s.soundEffects = s.soundEffects !== false;
+    s.safeSearch = s.safeSearch !== false;
     return s;
   }
 
@@ -667,7 +669,8 @@
         passGraceMinutes: s.passGraceMinutes,
         passFixedMinutes: s.passFixedMinutes,
         minutesPerGate: s.minutesPerGate,
-        soundEffects: s.soundEffects
+        soundEffects: s.soundEffects,
+        safeSearch: s.safeSearch
       };
     }
     return `// Exported from Gates Of Heaven & Hell — ${new Date(now).toISOString()}\n${JSON.stringify(payload, null, 2)}\n`;
@@ -677,7 +680,7 @@
   // it can only be lowered through the staged path in the Settings tab.
   function importableSettings(imported) {
     if (!imported) return {};
-    const allowed = ['reminderStyle', 'pauseWaitSeconds', 'passMode', 'passGraceMinutes', 'passFixedMinutes', 'minutesPerGate', 'soundEffects'];
+    const allowed = ['reminderStyle', 'pauseWaitSeconds', 'passMode', 'passGraceMinutes', 'passFixedMinutes', 'minutesPerGate', 'soundEffects', 'safeSearch'];
     const out = {};
     for (const k of allowed) if (imported[k] != null) out[k] = imported[k];
     return out;

@@ -6,7 +6,7 @@
 > proactively, without being asked.
 
 ## Overview
-Manifest V3 Chrome extension (v2.1.0) that blocks sites with `declarativeNetRequest` behind a no-bypass Hell gate, plus a soft Pause & Think crossroads with timed passes, schedules, friction-gated pausing, hard locks, a toolbar popup, synthesized gate sounds and local per-rule stats/streaks (clearable by hour / day / all time), and always-on Google SafeSearch filtering (`safe=active` added before the page loads, chip auto-press as backup).
+Manifest V3 Chrome extension (v2.1.0) that blocks sites with `declarativeNetRequest` behind a no-bypass Hell gate, plus a soft Pause & Think crossroads with timed passes, schedules, friction-gated pausing, hard locks, a toolbar popup, synthesized gate sounds and local per-rule stats/streaks (clearable by hour / day / all time), and Google SafeSearch filtering (on by default, Settings toggle) (`safe=active` added before the page loads, chip auto-press as backup).
 
 ## Tech stack
 - Vanilla JS / HTML / CSS, no build step, no dependencies, no frameworks (no Tailwind).
@@ -22,7 +22,7 @@ Manifest V3 Chrome extension (v2.1.0) that blocks sites with `declarativeNetRequ
 ## Conventions & constraints
 - `scripts/background.js` is an ephemeral MV3 service worker: no in-memory state, persist in `chrome.storage.local`, timers via `chrome.alarms` only (`lock:<id>`, `pauseCountdown:<id>`, `pauseResume:<id>`, `schedule:next`, `cooldownSettle`, `pauseSessionHeartbeat`).
 - DNR rebuilds go through the single serialized `rebuildDnrRules()` chain; don't call `updateDynamicRules` elsewhere. `pauseSessions` writes in the worker go through `mutateSessions()`, rule-list/settings writes through `withStore()`, stats through `recordStat()` / `recordEndedPasses()`. The Rule Book's `save()` merges only its own changes onto fresh storage.
-- DNR priorities: EXCLUDED 4 (allow) > open passes 3 (allow) > PAUSE_AND_THINK 2 (redirect `pause.html`) > BLOCKED 1 (redirect `blocked.html`). Paused and off-schedule rules are left out. The static ruleset `rules/google-safesearch.json` (priority 1, adds `safe=active` to `google.com/search`, always on, no setting) sits outside that chain; gates still win (higher priority, or re-matched after its redirect).
+- DNR priorities: EXCLUDED 4 (allow) > open passes 3 (allow) > PAUSE_AND_THINK 2 (redirect `pause.html`) > BLOCKED 1 (redirect `blocked.html`). Paused and off-schedule rules are left out. The static ruleset `rules/google-safesearch.json` (priority 1, adds `safe=active` to `google.com/search`, toggled by `settings.safeSearch` via `syncSafeSearch` inside the rebuild chain) sits outside that chain; gates still win (higher priority, or re-matched after its redirect).
 - `scripts/rules-engine.js` and `scripts/shared.js` stay pure (no `chrome.*`): they're shared by the worker, content script, pages and Node tests. Regexes must be RE2-compatible (no lookarounds/backreferences).
 - Domain matching is exact host or parent domain plus optional path prefix (`x.com` ≠ `dropbox.com`); `*` = any site. Keep `ruleMatches` and `buildRegexFilter` in agreement (the tests check both).
 - Google search rules (`google.*/search`) match the substring against the `q=` text only, and it must start a word (`ject` doesn't match "object").

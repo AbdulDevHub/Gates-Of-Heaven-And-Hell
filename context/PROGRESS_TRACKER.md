@@ -14,7 +14,7 @@ v2.1.0, loaded unpacked (not on the Chrome Web Store). All features below workin
 - **Popup**: verdict + reason, quick add with editable site + optional URL text and preview, open passes (no stats).
 - **Sounds**: synthesized Web Audio SFX on both gates and the Heaven transition; toggle in Settings.
 - **Stats**: per rule (streak, best, last slip, views, held, slips, pass minutes), 365 days, weekday × hour views. Fonts: Space Grotesk + Inter (no serif).
-- **Other**: split incognito; YouTube search interceptor; always-on Google SafeSearch (`safe=active` via static DNR rule + Filter chip auto-press backup); SPA navigation gating; Google search rules match the query text only.
+- **Other**: split incognito; YouTube search interceptor; Google SafeSearch with a Settings toggle, on by default (`safe=active` via static DNR rule + Filter chip auto-press backup); SPA navigation gating; Google search rules match the query text only.
 
 ## In progress
 - Nothing active.
@@ -26,6 +26,9 @@ v2.1.0, loaded unpacked (not on the Chrome Web Store). All features below workin
 - [ ] Keyboard shortcut / context menu "Gate this site".
 
 ## Session log
+
+### 2026-12-05
+- Feature: Settings toggle to turn Google SafeSearch off (`settings.safeSearch`, default on; included in JSONC export/import). Instant, no cooldown.
 
 ### 2026-11-15
 - Feature: always-on Google SafeSearch. Static DNR rule `rules/google-safesearch.json` adds `safe=active` before the request (invisible), and `scripts/content-google.js` presses the "Filter" chip as a backup. No setting (user's choice). Verified in Playwright against mocked Google pages: one request, no loop, `safe=off` overridden, Blocked/Pause gates on search still win.
