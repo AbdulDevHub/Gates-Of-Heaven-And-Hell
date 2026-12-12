@@ -1,11 +1,11 @@
 # 🚪 Gates Of Heaven & Hell: A No-Bypass Website Blocker for Chrome
 
-<img src="docs/social-preview.png" alt="Gates Of Heaven & Hell: a golden gate of Heaven beside a fire-lit Hell gate" width="100%">
+<img src=".github/readme-header.webp" alt="Gates Of Heaven & Hell: a golden gate of Heaven beside a fire-lit Hell gate" width="100%">
 
-[![Download](https://img.shields.io/badge/download-extension-4285F4?logo=googlechrome&logoColor=white&style=for-the-badge)](https://github.com/AbdulDevHub/Gates-Of-Heaven-And-Hell/releases/latest)
-[![Latest Release](https://img.shields.io/github/v/release/AbdulDevHub/Gates-Of-Heaven-And-Hell?style=for-the-badge)](https://github.com/AbdulDevHub/Gates-Of-Heaven-And-Hell/releases/latest)
-[![Privacy: Local Only](https://img.shields.io/badge/privacy-100%25%20local-8b2e2e?style=for-the-badge)](#-privacy)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/download-extension.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=googlechrome"><img src="https://shieldcn.dev/badge/download-extension.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=googlechrome" alt="Download"></picture>](https://github.com/AbdulDevHub/Gates-Of-Heaven-And-Hell/releases/latest)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/AbdulDevHub/Gates-Of-Heaven-And-Hell/release.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=ri:LuTag"><img src="https://shieldcn.dev/github/AbdulDevHub/Gates-Of-Heaven-And-Hell/release.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=ri:LuTag" alt="Latest Release"></picture>](https://github.com/AbdulDevHub/Gates-Of-Heaven-And-Hell/releases/latest)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/privacy-100%25%20local.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=ri:LuShieldCheck"><img src="https://shieldcn.dev/badge/privacy-100%25%20local.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=ri:LuShieldCheck" alt="Privacy: Local Only"></picture>](#-privacy)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/license-MIT.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=ri:LuScale"><img src="https://shieldcn.dev/badge/license-MIT.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=ri:LuScale" alt="License: MIT"></picture>](LICENSE)
 
 ---
 
