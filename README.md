@@ -1,19 +1,17 @@
-# Gates Of Heaven & Hell: A No-Bypass Website Blocker for Chrome
+# 🚪 Gates Of Heaven & Hell: A No-Bypass Website Blocker for Chrome
 
-[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
-[![License: MIT](https://img.shields.io/badge/License-MIT-c9a227.svg)](LICENSE)
-[![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f.svg)](#development)
-[![Privacy: local only](https://img.shields.io/badge/privacy-100%25%20local-8b2e2e.svg)](#privacy)
+<img src="docs/social-preview.png" alt="Gates Of Heaven & Hell: a golden gate of Heaven beside a fire-lit Hell gate" width="100%">
 
-**Gates Of Heaven & Hell is a free, open-source Chrome extension that blocks distracting and harmful websites, and is built so you can't talk yourself out of it.** Blocked sites hit a Hell gate with no "continue anyway" button. Habit sites hit a Pause & Think crossroads where you wait and type `Yes I Am Sure` before going in. Walking away opens the gates of Heaven.
+[![Download](https://img.shields.io/badge/download-extension-4285F4?logo=googlechrome&logoColor=white&style=for-the-badge)](https://github.com/AbdulDevHub/Gates-Of-Heaven-And-Hell/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/AbdulDevHub/Gates-Of-Heaven-And-Hell?style=for-the-badge)](https://github.com/AbdulDevHub/Gates-Of-Heaven-And-Hell/releases/latest)
+[![Privacy: Local Only](https://img.shields.io/badge/privacy-100%25%20local-8b2e2e?style=for-the-badge)](#-privacy)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
-It's a site blocker, distraction blocker and focus tool for people who have tried the one-click kind and know how quickly it gets switched off.
+---
 
-| The Hell gate (blocked sites) | Walking away |
-|---|---|
-| ![The Hell gate: an iron portcullis over a fire-lit pit, with no way through](docs/screenshots/gate-hell.png) | ![The Heaven gate: golden light and an affirmation after turning back](docs/screenshots/gate-heaven.png) |
+## 🧭 Project Overview
 
-## Project Overview
+Gates Of Heaven & Hell is a site blocker, distraction blocker and focus tool for people who have tried the one-click kind and know how quickly it gets switched off.
 
 Most website blockers fail because turning them off takes one click in a weak moment. This one puts friction where it matters:
 
@@ -27,7 +25,11 @@ Most website blockers fail because turning them off takes one click in a weak mo
 
 Everything lives in Chrome's local storage on your machine. No accounts, no servers, no tracking.
 
-## Features
+**Contents** | <a href="#-features"><kbd>✨ Features</kbd></a> <a href="#-installation"><kbd>📦 Install</kbd></a> <a href="#-writing-rules"><kbd>📜 Writing Rules</kbd></a> <a href="#-faq"><kbd>❓ FAQ</kbd></a> <a href="#-privacy"><kbd>🔒 Privacy</kbd></a> <a href="#-development"><kbd>🚀 Development</kbd></a>
+
+---
+
+## ✨ Features
 
 - 🔥 **Hell gate for blocked sites**: blocked before the page loads, with no bypass. Custom message per rule.
 - ⚖️ **Pause & Think crossroads**: a reflection wait with no visible countdown (it only runs while you're looking), an exact typed phrase, then a pass that ends when you leave the site, after a fixed time or at the end of the day.
@@ -47,23 +49,33 @@ Everything lives in Chrome's local storage on your machine. No accounts, no serv
 - 🌍 **Universal or faith-based reminders**: reflective lines for anyone by default, or Islamic reminders if you prefer.
 - 🕶️ **Incognito support** with split mode, and **JSONC import/export** for backups.
 
-## Screenshots
+---
+
+## 📸 Screenshots
+
+| The Hell gate (blocked sites) | Walking away |
+|---|---|
+| ![The Hell gate: an iron portcullis over a fire-lit pit, with no way through](docs/screenshots/gate-hell.png) | ![The Heaven gate: golden light and an affirmation after turning back](docs/screenshots/gate-heaven.png) |
 
 ![Journey tab with stat tiles and a 30-day chart of gates held and slips](docs/screenshots/rulebook-journey.png)
 
-## Install
+---
+
+## 📦 Installation
 
 Not on the Chrome Web Store yet, so load it unpacked:
 
-1. Download or clone this repository.
-2. *(Optional)* Put your rules in `bookOfLinks.jsonc` at the repo root (format below). It's read once, on first install.
+1. Download `gates-of-heaven-and-hell-extension.zip` from the [latest release](https://github.com/AbdulDevHub/Gates-Of-Heaven-And-Hell/releases/latest) and unzip it, or clone this repository.
+2. *(Optional)* Put your rules in `bookOfLinks.jsonc` in that folder (see [Writing Rules](#-writing-rules) for the format). It's read once, on first install.
 3. Open `chrome://extensions` and turn on **Developer mode**.
-4. Click **Load unpacked** and pick the repo folder.
+4. Click **Load unpacked** and pick the folder.
 5. Pin the extension and click its icon for the popup, or open the **Rule Book** from there.
 
 Built and tested in Chrome. Other Chromium browsers with Manifest V3 support (Edge, Brave) should work the same way.
 
-## Writing rules
+---
+
+## 📜 Writing Rules
 
 Each rule is a **site** plus an optional **word in the URL**:
 
@@ -78,7 +90,7 @@ Sites match exactly or as a parent domain, so `x.com` never catches `dropbox.com
 
 Priority, highest first: **Exceptions** › open passes › **Pause & Think** › **Blocked**.
 
-### Import / export format (JSONC)
+### Import and Export Format (JSONC)
 
 ```jsonc
 {
@@ -99,7 +111,9 @@ Priority, highest first: **Exceptions** › open passes › **Pause & Think** �
 
 Old array-only files import unchanged. Importing never removes a locked rule.
 
-## How it compares
+---
+
+## 🆚 How It Compares
 
 | | Typical blocker | Gates Of Heaven & Hell |
 |---|---|---|
@@ -110,7 +124,9 @@ Old array-only files import unchanged. Importing never removes a locked rule.
 | Catches in-app navigation | Often not | Yes |
 | Data | Often a cloud account | Local only |
 
-## FAQ
+---
+
+## ❓ FAQ
 
 **Can I bypass a blocked site?**
 Not from the gate. You can pause a Blocked rule, but only after two written reasons and a cooldown, and never while it's locked.
@@ -127,13 +143,33 @@ No. There are no network calls besides loading Google Fonts on the extension's o
 **Is it religious?**
 No. Reminders are universal by default. A faith-based (Islamic) set is available in Settings.
 
-## Privacy
+---
+
+## 🔒 Privacy
 
 Rules, passes, settings and stats are stored in `chrome.storage.local` on your device. Nothing is collected, synced or sent anywhere.
 
-## Development
+---
+
+## 🚀 Development
 
 Plain JavaScript, HTML and CSS: no build step, no dependencies.
+
+Check your changes:
+
+```bash
+node --test   # unit tests + syntax check of every script
+```
+
+Then reload the extension in `chrome://extensions` to try it out. See [`context/ARCHITECTURE.md`](context/ARCHITECTURE.md) for how it fits together.
+
+### Tech Stack
+
+Plain JavaScript, HTML and CSS on Chrome Manifest V3, with tests in `node --test`. Built with Claude Code.
+
+---
+
+## 📁 Project Structure
 
 ```
 manifest.json            MV3 manifest
@@ -147,18 +183,14 @@ tests/                   node --test unit tests
 context/                 architecture, UI tokens and progress notes
 ```
 
-Check your changes:
+---
 
-```bash
-node --test   # unit tests + syntax check of every script
-```
-
-Then reload the extension in `chrome://extensions` to try it out. See [`context/ARCHITECTURE.md`](context/ARCHITECTURE.md) for how it fits together.
-
-## Contributing
+## 🤝 Contributing
 
 Issues and pull requests are welcome. Please keep the no-bypass design intact: no "proceed anyway", and locked rules stay locked.
 
-## License
+---
+
+## 📄 License
 
 [MIT](LICENSE) © 2026 Abdul Khan
