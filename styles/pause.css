@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
 
 /* The crossroads: a cool night sky split by two lights. Heaven (turn back) is
    the whole left card and is always open; the iron gate unlocks only after
@@ -18,7 +18,7 @@
   --iron: #232a36;
   --iron-hi: #4a5568;
   --ember-bright: #c25050;
-  --head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --head: 'Oswald', 'Inter', system-ui, sans-serif;
   color-scheme: dark;
 }
 
@@ -102,7 +102,7 @@ body { overflow-x: hidden; }
   font-family: var(--head);
   font-weight: 700;
   font-size: clamp(1.8rem, 4.2vw, 2.8rem);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
   line-height: 1.1;
 }
 
@@ -147,7 +147,7 @@ body { overflow-x: hidden; }
   backdrop-filter: blur(4px);
   transition: opacity 2s ease, filter 2s ease, transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.path-title { margin: 0.5rem 0 0; font-family: var(--head); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.path-title { margin: 0.5rem 0 0; font-family: var(--head); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.01em; }
 .path-sub { margin: 0 0 0.4rem; font-size: 0.86rem; color: var(--mist-light); line-height: 1.5; max-width: 320px; }
 .phrase { color: var(--halo); font-weight: 600; }
 

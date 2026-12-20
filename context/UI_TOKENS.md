@@ -5,7 +5,7 @@
 > update this file if a token is added or changed.
 
 ## Look
-- **Rule Book & popup**: dark night background, parchment text, gold accents, ember for warnings. Solemn and calm.
+- **Rule Book & popup**: dark night background, parchment text, gold accents, ember for warnings. Solemn and calm. Popup actions are three arch-topped "gate" tiles (`border-radius: 50% 50% 12px 12px / 36% 36% 12px 12px`) with line icons tinted ember / gold / heaven.
 - **Hell gate** (`blocked.css`): a wall of flames (canvas) under an iron portcullis that slams down and shimmers in the heat, rising embers with periodic flares, flame-gradient message. Menacing.
 - **Crossroads** (`pause.css`): cool night sky split by two lights (warm white-gold behind Heaven, cold steel behind the iron gate). The whole Heaven card is the Turn Back button; the iron gate has a steel countdown ring and grinds open over 5 s when you go through.
 - **Heaven transition** (`heaven.css`): white-gold light, rays, pearl gates swinging open, dark-gold text.
@@ -27,6 +27,6 @@
 | Journey ramp (one hue) | `#1a222b` `#3b3318` `#5f4f1b` `#8a6f1e` `#c9a227` | calendar + hour heatmap, zero → most |
 
 ## Typography (Google Fonts via `@import` at the top of each CSS file)
-- Headings & big numbers: `'Space Grotesk', 'Inter', system-ui, sans-serif` (use `tabular-nums` for figures). No serif anywhere.
+- Headings & big numbers: `'Oswald', 'Inter', system-ui, sans-serif` (condensed, guard-sign feel; weight 600 for card titles) (use `tabular-nums` for figures). No serif anywhere.
 - Body/UI: `'Inter', system-ui, sans-serif`
 - Domains/code: `'IBM Plex Mono', monospace`

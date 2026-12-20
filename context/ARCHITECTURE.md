@@ -59,12 +59,12 @@ declarativeNetRequest dynamic rules (live rules only: not paused, schedule on)
 - **Reminders** — `scripts/reminders.js`: `universal` and `faith` packs.
 
 ### Rule Book — `pages/options.html`
-- `scripts/options.js`: tabs (`showTab`), rule lists grouped by domain, filter, quick add (comma-separated words per domain), inline edit with schedule, sentence-style per-rule timing (Pause & Think) and per-rule cooldown (Blocked), lint fixes, reflection modal, lock, URL tester and import/export (their markup lives in Settings).
+- `scripts/options.js`: top-bar sections (`showTab`), list tabs on Rules (`showList`, last choice in `localStorage` `gohh:list`), rule lists grouped by domain, filter, quick add (comma-separated words per domain), inline edit with schedule, sentence-style per-rule timing (Pause & Think) and per-rule cooldown (Blocked), lint fixes, reflection modal, lock, URL tester and import/export (their markup lives in Settings).
 - `scripts/options-journey.js`: 8 tiles, 30-day chart, year calendar, weekday × hour heatmap, Pause & Think funnel, time on passes, sortable per-rule table. Today's slips are never shown.
-- `scripts/options-settings.js`: bento grid of cards: Pause & Think defaults, Blocked cooldown (staged), reminders, backup, Journey estimate, URL tester, per-site timings list.
+- `scripts/options-settings.js`: three columns of cards (Gates / Experience / Tools): Pause & Think defaults, Blocked cooldown (staged), reminders, SafeSearch, Journey estimate, backup (Import/Export), URL tester, per-site timings list.
 
 ### Popup — `pages/popup.html`, `scripts/popup.js`
-- Current page verdict + reason, quick add with an editable site and optional "only URLs containing" text plus a preview (`QUICK_ADD` gates the tab immediately), open passes with **End**, held today / best rule streak / rules on a streak. The exception button only appears for an ungated page on the same site.
+- Current page verdict + reason, near-miss notes (deduped, under "Other rules for this site"), quick add with an editable site and optional "only URLs containing" text plus a preview, then three arch-shaped tiles (Block / Pause / Allow; `QUICK_ADD` gates the tab immediately), open passes with **End**. A gear icon in the header opens the Rule Book. No stats. The Allow tile only appears for an ungated page on the same site.
 
 ### YouTube interceptor — `scripts/content-youtube.js`
 - Keeps a cached copy of the rules and catches gated `/results` search submits synchronously.
@@ -120,7 +120,8 @@ interface Settings {
   passGraceMinutes: number; passFixedMinutes: number;
   blockedCooldownMinutes: number;
   pendingCooldown: { minutes: number; effectiveAt: number } | null;
-  minutesPerGate: number;
+  reclaimMode?: 'auto' | 'fixed'; // default auto: average pass minutes per go-through (SH.reclaimPerGate), 20 min with no data
+  minutesPerGate: number;      // fixed mode value (default 20)
   soundEffects: boolean;       // default true
 }
 

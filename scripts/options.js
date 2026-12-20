@@ -112,6 +112,41 @@ function setupTabs() {
   tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab)));
   const initial = location.hash.slice(1);
   show(tabs.some((t) => t.dataset.tab === initial) ? initial : 'rules');
+  window.addEventListener('hashchange', () => {
+    const name = location.hash.slice(1);
+    if (tabs.some((t) => t.dataset.tab === name)) show(name);
+  });
+  setupListTabs();
+}
+
+// Rules tab: one list (Blocked / Pause & Think / Exceptions) shown at a time.
+// The choice is remembered on this device; the filter still searches all three.
+let showList = () => {};
+function setupListTabs() {
+  const tabs = [...document.querySelectorAll('.list-tab')];
+  const show = (list) => {
+    for (const t of tabs) {
+      const on = t.dataset.listTab === list;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(`panel-${t.dataset.listTab}`).hidden = !on;
+    }
+    try { localStorage.setItem('gohh:list', list); } catch {}
+  };
+  showList = show;
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.dataset.listTab));
+    t.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      show(next.dataset.listTab);
+      next.focus();
+    });
+  });
+  let saved = null;
+  try { saved = localStorage.getItem('gohh:list'); } catch {}
+  show(LISTS.includes(saved) ? saved : 'blocked');
 }
 
 ////////////////////////////////////////////////////////////////////////////
@@ -240,7 +275,10 @@ function renderList(list, now) {
   ul.innerHTML = '';
   empty.hidden = visible.length > 0;
   empty.textContent = state[list].length ? 'No rules match the filter.' : `No ${LIST_LABEL[list].toLowerCase()} rules yet.`;
-  document.getElementById(`${list}Count`).textContent = state[list].length ? String(state[list].length) : '';
+  // While filtering, the list tabs show how many rules match in each list.
+  document.getElementById(`${list}Count`).textContent = filterText
+    ? `${visible.length}/${state[list].length}`
+    : (state[list].length ? String(state[list].length) : '');
 
   for (const [key, rules] of groupByDomain(visible)) {
     const qaOpen = quickAddKey === `${list}|${key}`;
@@ -735,6 +773,7 @@ function jumpToRule(id, mode) {
   const { list, rule } = findRule(id);
   if (!rule) return;
   showTab('rules');
+  showList(list);
   filterText = '';
   document.getElementById('filterInput').value = '';
   flashRuleId = id;

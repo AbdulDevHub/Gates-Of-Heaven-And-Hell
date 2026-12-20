@@ -12,6 +12,8 @@
   let stats = null;
   let sortKey = 'streak';
   let sortDir = -1;
+  let boardPage = 0;
+  const PAGE_SIZE = 10;
   const tip = document.getElementById('hoverTip');
 
   async function loadStats() {
@@ -65,7 +67,7 @@
       tile('Rules on a streak', `${sum.rulesOnStreak} / ${rules.length}`, 'Each rule counts its own clean days'),
       tile('Held this week', String(sum.week.held), change(sum.week.held, sum.week.prevHeld, true)),
       tile('Slips this week', String(weekSlips), 'Not counting today'),
-      tile('Time reclaimed', hoursText(sum.minutesReclaimed), escapeHtml(`Estimate · ${sum.totalHeld} gates held`)),
+      tile('Time reclaimed', hoursText(sum.minutesReclaimed), escapeHtml(`${sum.reclaim.source === 'fixed' ? 'Estimate' : 'Auto'} · ${sum.totalHeld} gates × ${sum.reclaim.minutes} min`)),
       tile('Turned back', sum.walkAwayRate == null ? '—' : `${sum.walkAwayRate}%`, 'of Pause &amp; Think gates'),
       tile('Time on passes', hoursText(sum.passMinutes), 'After going through')
     ].join('');
@@ -295,7 +297,11 @@
       return (x - y) * sortDir;
     });
     const head = COLUMNS.map(([k, label]) => `<th scope="col"><button type="button" data-sort="${k}" class="${sortKey === k ? 'is-sorted' : ''}" aria-sort="${sortKey === k ? (sortDir > 0 ? 'ascending' : 'descending') : 'none'}">${label}${sortKey === k ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('');
-    const body = rows.length ? rows.map((r) => `
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    boardPage = Math.min(boardPage, pages - 1);
+    const start = boardPage * PAGE_SIZE;
+    const shown = rows.slice(start, start + PAGE_SIZE);
+    const body = shown.length ? shown.map((r) => `
       <tr class="${r.removed ? 'is-removed' : ''}">
         <td class="board-rule">${escapeHtml(r.label)}${r.removed ? ' <span class="muted">(removed)</span>' : ''}</td>
         <td><span class="dot ${r.list === 'blocked' ? 'dot-hell' : 'dot-pause'}" aria-hidden="true"></span> ${escapeHtml(r.list ? LIST_LABEL[r.list] : '—')}</td>
@@ -309,7 +315,20 @@
         <td>${r.passMinutes ? escapeHtml(hoursText(r.passMinutes)) : '—'}</td>
       </tr>`).join('') : `<tr><td colspan="${COLUMNS.length}" class="muted">No Blocked or Pause &amp; Think rules yet.</td></tr>`;
     document.getElementById('journeyBoard').innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
+    const pager = document.getElementById('journeyPager');
+    pager.hidden = pages < 2;
+    pager.innerHTML = `
+      <button type="button" class="btn btn-ghost btn-small" data-page="-1" ${boardPage === 0 ? 'disabled' : ''}>‹ Previous</button>
+      <span class="pager-text">${start + 1}–${start + shown.length} of ${rows.length} rules</span>
+      <button type="button" class="btn btn-ghost btn-small" data-page="1" ${boardPage >= pages - 1 ? 'disabled' : ''}>Next ›</button>`;
   }
+
+  document.getElementById('journeyPager').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-page]');
+    if (!btn || btn.disabled) return;
+    boardPage += Number(btn.dataset.page);
+    render();
+  });
 
   document.getElementById('journeyBoard').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-sort]');
@@ -317,6 +336,7 @@
     const k = btn.dataset.sort;
     if (sortKey === k) sortDir = -sortDir;
     else { sortKey = k; sortDir = k === 'label' || k === 'list' ? 1 : -1; }
+    boardPage = 0;
     render();
   });
 

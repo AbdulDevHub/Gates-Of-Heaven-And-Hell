@@ -62,12 +62,15 @@ function render() {
       : ex.reason;
     const notes = el('notes');
     notes.innerHTML = '';
-    for (const n of ex.notes.slice(0, 2)) {
+    // Close matches: rules on this site that don't cover this URL. Two rules
+    // can give the same note, so show each note once.
+    const unique = [...new Set(ex.notes.map((n) => n.text))];
+    for (const text of unique.slice(0, 2)) {
       const li = document.createElement('li');
-      li.textContent = n.text;
+      li.textContent = text;
       notes.appendChild(li);
     }
-    notes.hidden = !ex.notes.length;
+    el('notesBox').hidden = !unique.length;
 
     el('actions').hidden = false;
     updateActions();
@@ -90,9 +93,9 @@ function updateActions() {
   else if (domain === '*') preview.textContent = substring ? `Every site, URLs containing “${substring}”` : 'Every site';
   else preview.textContent = substring ? `${domain} URLs containing “${substring}”` : `All of ${domain}`;
   const narrowed = Boolean(substring) || domain !== RE.normalizeDomain(pageHost);
-  document.querySelector('.act-hell .act-title').textContent = narrowed ? 'Block this' : 'Block this site';
-  document.querySelector('.act-pause .act-title').textContent = 'Pause & Think';
-  document.querySelector('.act-heaven .act-title').textContent = substring ? 'Always allow these URLs' : 'Always allow this page';
+  document.querySelector('.act-hell').title = narrowed ? 'Block these URLs: Hell gate, no way through' : 'Block this site: Hell gate, no way through';
+  document.querySelector('.act-pause').title = 'Pause & Think: reflect before going in';
+  document.querySelector('.act-heaven').title = substring ? 'Always allow these URLs' : 'Always allow this page';
   // Hide what's already true for an un-narrowed rule on this page.
   document.querySelector('.act-hell').hidden = !domain || (!narrowed && lastVerdict === 'blocked');
   document.querySelector('.act-pause').hidden = !domain || (!narrowed && (lastVerdict === 'pause' || lastVerdict === 'pass'));

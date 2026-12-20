@@ -10,10 +10,10 @@ v2.1.0, loaded unpacked (not on the Chrome Web Store). All features below workin
 - **Blocking**: DNR dynamic rules; EXCLUDED (4) > open passes (3) > PAUSE_AND_THINK (2) > BLOCKED (1). Precise host/parent-domain matching, `*` wildcard site, schedules.
 - **Hell gate**: portcullis with heat shimmer, flame wall + embers + flares, custom message or reminder, per-rule last paused/streak, single Turn Back → Heaven transition. Links opened in a new tab to a Blocked site close instantly (counted as held).
 - **Crossroads (Pause & Think)**: night sky with split light, whole Heaven card = Turn Back, visible-time wait, phrase = rule note or `Yes I Am Sure` (no paste), 5 s gate opening before the pass, no visible countdown, passes (while on site / fixed / end of day), per-rule overrides, per-rule last went through/streak, closing the tab = walk-away, End pass re-gates tabs.
-- **Rule Book**: Rules (filter, quick add, lint fixes, schedules, lock, pause with chosen length, sentence-style per-rule timings, per-rule Blocked cooldown), Journey (8 tiles, 30-day chart, year calendar, hour heatmap, funnel, pass time, sortable per-rule table; today's slips hidden; clear last hour / today / all time), Settings bento (defaults, cooldown, reminders, import/export, URL tester, per-site timings). JSONC import/export keeps old format, locked rules and (by site + text) rule ids/stats.
+- **Rule Book**: Rules (filter, quick add, lint fixes, schedules, lock, pause with chosen length, sentence-style per-rule timings, per-rule Blocked cooldown), Journey (8 tiles, 30-day chart, year calendar, hour heatmap, funnel, pass time, sortable per-rule table; today's slips hidden; clear last hour / today / all time), Settings in three columns: Gates / Experience / Tools (defaults, cooldown, reminders, SafeSearch, import/export, URL tester, per-site timings). Layout: slim sticky top bar (brand, status chips, Rules / Journey / Settings) over a wide main area (max 1480px); Rules shows one list at a time via Blocked / Pause & Think / Exceptions tabs (filter searches all three, tabs show match counts). JSONC import/export keeps old format, locked rules and (by site + text) rule ids/stats.
 - **Popup**: verdict + reason, quick add with editable site + optional URL text and preview, open passes (no stats).
 - **Sounds**: synthesized Web Audio SFX on both gates and the Heaven transition; toggle in Settings.
-- **Stats**: per rule (streak, best, last slip, views, held, slips, pass minutes), 365 days, weekday × hour views. Fonts: Space Grotesk + Inter (no serif).
+- **Stats**: per rule (streak, best, last slip, views, held, slips, pass minutes), 365 days, weekday × hour views. Fonts: Oswald + Inter (no serif).
 - **Other**: split incognito; YouTube search interceptor; Google SafeSearch with a Settings toggle, on by default (`safe=active` via static DNR rule + Filter chip auto-press backup); SPA navigation gating; Google search rules match the query text only.
 
 ## In progress
@@ -27,6 +27,11 @@ v2.1.0, loaded unpacked (not on the Chrome Web Store). All features below workin
 - [ ] Keyboard shortcut / context menu "Gate this site".
 
 ## Session log
+
+### 2026-12-20
+- Rule Book redesign (picked from grey-box mockups): list tabs on Rules, three-column Settings, page width up to 1480px. A left sidebar was tried and dropped (felt like wasted space); a slim top bar holds the brand, status chips and section tabs. Headings switched from Space Grotesk to Oswald on every page. Added `dev/serve.mjs` + `dev/chrome-stub.js` (fake data) for UI checks without real extension data.
+- Follow-up: rules two per row on wide screens (editing/quick-add/open groups span the row), Every Rule table paged 10 at a time, rule names show a capital first letter (CSS `::first-letter`; matching is unchanged).
+- Polish: Settings columns rebalanced (Backup under Tools); Journey estimate gets Auto (average pass minutes per go-through, 20 min default) or Fixed (`settings.reclaimMode`); Clear stats is a compact pill group; collapsed site groups centre in their row; popup gets a gear icon (opens the Rule Book), arch-shaped Block / Pause / Allow tiles and deduped, muted near-miss notes.
 
 ### 2026-12-05
 - Feature: Settings toggle to turn Google SafeSearch off (`settings.safeSearch`, default on; included in JSONC export/import). Instant, no cooldown.

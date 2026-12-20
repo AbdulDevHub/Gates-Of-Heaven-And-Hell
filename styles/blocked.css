@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
 
 /* The Hell gate: an iron portcullis slams down over a pit of fire. Layers,
    back to front: glow, flame wall (canvas), embers (canvas), portcullis
@@ -16,7 +16,7 @@
   --iron-hi: #3a3030;
   --parchment: #ede6d6;
   --ash: #a08c86;
-  --head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --head: 'Oswald', 'Inter', system-ui, sans-serif;
   color-scheme: dark;
 }
 
@@ -174,7 +174,7 @@ body {
   font-family: var(--head);
   font-weight: 700;
   font-size: clamp(1.8rem, 4.4vw, 2.9rem);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
   line-height: 1.15;
   overflow-wrap: anywhere;
   background: linear-gradient(180deg, #fff1e0 10%, var(--flame-hot) 70%, var(--flame) 100%);

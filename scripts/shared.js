@@ -17,7 +17,8 @@
     passFixedMinutes: 30, // fixed mode: pass length
     blockedCooldownMinutes: 30, // wait before a Blocked rule can be paused
     pendingCooldown: null, // { minutes, effectiveAt }: a staged shorter cooldown
-    minutesPerGate: 10, // estimate of time reclaimed per gate held
+    reclaimMode: 'auto', // 'auto' (average time on a site after going through) | 'fixed'
+    minutesPerGate: 20, // fixed mode: estimate of time reclaimed per gate held
     soundEffects: true, // gate sounds (synthesized, no audio files)
     safeSearch: true // force Google SafeSearch
   };
@@ -41,6 +42,7 @@
     for (const k of Object.keys(LIMITS)) s[k] = clamp(s[k], LIMITS[k]);
     if (!['universal', 'faith'].includes(s.reminderStyle)) s.reminderStyle = 'universal';
     if (!['activity', 'fixed', 'endOfDay'].includes(s.passMode)) s.passMode = 'activity';
+    if (!['auto', 'fixed'].includes(s.reclaimMode)) s.reclaimMode = 'auto';
     s.soundEffects = s.soundEffects !== false;
     s.safeSearch = s.safeSearch !== false;
     return s;
@@ -478,9 +480,29 @@
     return rows;
   }
 
+  const DEFAULT_RECLAIM_MINUTES = 20;
+
+  // Minutes of time reclaimed per gate held. Auto mode uses the average time
+  // spent on a site after going through a gate (pass minutes / go-throughs, on
+  // days where pass time was recorded); with no pass data yet it uses 20 min.
+  function reclaimPerGate(stats, settings) {
+    const st = mergeSettings(settings);
+    if (st.reclaimMode === 'fixed') return { minutes: st.minutesPerGate, source: 'fixed' };
+    let minutes = 0;
+    let passes = 0;
+    for (const d of Object.values((stats && stats.days) || {})) {
+      if (!d.passMinutes) continue;
+      minutes += d.passMinutes;
+      passes += d.goThroughs || 0;
+    }
+    if (!minutes || !passes) return { minutes: DEFAULT_RECLAIM_MINUTES, source: 'default' };
+    return { minutes: clamp(minutes / passes, LIMITS.minutesPerGate), source: 'auto' };
+  }
+
   function summarizeStats(stats, now, settings, rules) {
     const s = stats && stats.days ? stats : emptyStats(now);
-    const minutesPerGate = mergeSettings(settings).minutesPerGate;
+    const reclaim = reclaimPerGate(s, settings);
+    const minutesPerGate = reclaim.minutes;
     const today = s.days[dayKey(now)] || emptyDay();
     let totalHeld = 0;
     let totalSlips = 0;
@@ -521,6 +543,7 @@
       streak,
       bestStreak: Math.max(s.bestStreak || 0, streak),
       minutesReclaimed: totalHeld * minutesPerGate,
+      reclaim,
       passMinutes,
       week: {
         held: sumDays(s, 0, 6, now, gatesHeld),
@@ -668,6 +691,7 @@
         passMode: s.passMode,
         passGraceMinutes: s.passGraceMinutes,
         passFixedMinutes: s.passFixedMinutes,
+        reclaimMode: s.reclaimMode,
         minutesPerGate: s.minutesPerGate,
         soundEffects: s.soundEffects,
         safeSearch: s.safeSearch
@@ -680,7 +704,7 @@
   // it can only be lowered through the staged path in the Settings tab.
   function importableSettings(imported) {
     if (!imported) return {};
-    const allowed = ['reminderStyle', 'pauseWaitSeconds', 'passMode', 'passGraceMinutes', 'passFixedMinutes', 'minutesPerGate', 'soundEffects', 'safeSearch'];
+    const allowed = ['reminderStyle', 'pauseWaitSeconds', 'passMode', 'passGraceMinutes', 'passFixedMinutes', 'reclaimMode', 'minutesPerGate', 'soundEffects', 'safeSearch'];
     const out = {};
     for (const k of allowed) if (imported[k] != null) out[k] = imported[k];
     return out;
@@ -693,6 +717,7 @@
     LIMITS,
     clamp,
     mergeSettings,
+    reclaimPerGate,
     effectiveCooldownMinutes,
     requestCooldownChange,
     settleSettings,

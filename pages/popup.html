@@ -9,13 +9,19 @@
   <header class="head">
     <img src="../icons/icon32.png" alt="" width="22" height="22" />
     <span class="brand">Gates Of Heaven &amp; Hell</span>
+    <button class="gear" type="button" data-open="rules" title="Open the Rule Book" aria-label="Open the Rule Book">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.3 7.3 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.7 7.7 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5a.5.5 0 0 0 .6.2l2.5-1a7.3 7.3 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.4l.4-2.7a7.3 7.3 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+    </button>
   </header>
 
   <section class="site-card" id="siteCard">
     <p class="site-host" id="siteHost">This page</p>
     <p class="verdict" id="verdict"></p>
     <p class="reason" id="reason"></p>
-    <ul class="notes" id="notes" hidden></ul>
+    <div class="notes-box" id="notesBox" hidden>
+      <p class="notes-label">Other rules for this site (not applied here)</p>
+      <ul class="notes" id="notes"></ul>
+    </div>
   </section>
 
   <section class="actions" id="actions" hidden>
@@ -24,15 +30,20 @@
       <label><span>Only URLs containing <em>(optional)</em></span><input type="text" id="qaSubstring" placeholder="e.g. /@channel or shorts" autocomplete="off" spellcheck="false" /></label>
       <p class="preview" id="qaPreview"></p>
     </div>
-    <button class="act act-hell" type="button" data-list="blocked">
-      <span class="act-title">Block this site</span><span class="act-sub">Hell gate, no way through</span>
-    </button>
-    <button class="act act-pause" type="button" data-list="pauseAndThink">
-      <span class="act-title">Pause &amp; Think</span><span class="act-sub">Reflect before going in</span>
-    </button>
-    <button class="act act-heaven" type="button" data-list="excluded">
-      <span class="act-title">Always allow this page</span><span class="act-sub">An exception that always wins</span>
-    </button>
+    <div class="act-row">
+      <button class="act act-hell" type="button" data-list="blocked" title="Hell gate, no way through">
+        <svg class="act-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 21V10a7 7 0 0 1 14 0v11M9 5.5V21M12 3v18M15 5.5V21M5 12h14M5 16.5h14"/></svg>
+        <span class="act-title">Block</span><span class="act-sub">No way through</span>
+      </button>
+      <button class="act act-pause" type="button" data-list="pauseAndThink" title="Reflect before going in">
+        <svg class="act-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg>
+        <span class="act-title">Pause</span><span class="act-sub">Reflect first</span>
+      </button>
+      <button class="act act-heaven" type="button" data-list="excluded" title="An exception that always wins">
+        <svg class="act-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        <span class="act-title">Allow</span><span class="act-sub">Always open</span>
+      </button>
+    </div>
   </section>
 
   <section class="passes" id="passesSection" hidden>
@@ -40,11 +51,6 @@
     <ul id="passes"></ul>
   </section>
 
-  <footer class="foot">
-    <button class="link" type="button" data-open="rules">Rule Book</button>
-    <button class="link" type="button" data-open="journey">Journey</button>
-    <button class="link" type="button" data-open="settings">Settings</button>
-  </footer>
 
   <script src="../scripts/rules-engine.js"></script>
   <script src="../scripts/shared.js"></script>

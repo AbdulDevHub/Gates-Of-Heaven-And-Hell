@@ -19,6 +19,7 @@
       return;
     }
     grid.querySelectorAll('input[name="reminderStyle"]').forEach((r) => { r.checked = r.value === settings.reminderStyle; });
+    grid.querySelectorAll('input[name="reclaimMode"]').forEach((r) => { r.checked = r.value === settings.reclaimMode; });
     for (const name of FIELDS) field(name).value = settings[name];
     field('soundEffects').checked = settings.soundEffects;
     field('safeSearch').checked = settings.safeSearch;
@@ -30,7 +31,27 @@
   function updateVisibility() {
     const mode = field('passMode').value;
     grid.querySelectorAll('[data-show-for]').forEach((el) => { el.hidden = el.dataset.showFor !== mode; });
+    const reclaim = grid.querySelector('input[name="reclaimMode"]:checked');
+    grid.querySelectorAll('[data-reclaim-for]').forEach((el) => { el.hidden = !reclaim || el.dataset.reclaimFor !== reclaim.value; });
+    updateReclaimHint();
   }
+
+  // Auto mode: show the value in use (average time on a site after going
+  // through a gate, or 20 min until there's pass data).
+  let statsCache = null;
+  async function updateReclaimHint() {
+    const el = document.getElementById('reclaimHint');
+    if (!statsCache) statsCache = (await chrome.storage.local.get(['stats'])).stats || null;
+    const r = SH.reclaimPerGate(statsCache, settings);
+    el.textContent = r.source === 'fixed'
+      ? 'Journey uses this number for every gate held.'
+      : r.source === 'default'
+        ? `Using ${r.minutes} min for now. Auto switches to the average time you spend on a site after going through a gate once there's pass time to measure.`
+        : `Now ${r.minutes} min: the average time you spend on a site after going through a gate.`;
+  }
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.stats) { statsCache = changes.stats.newValue || null; updateReclaimHint(); }
+  });
 
   function updateCooldownStatus() {
     const now = Date.now();
@@ -52,6 +73,7 @@
     if (t === cooldownInput || t.id === 'importFile' || t.id === 'testerUrl') return;
     const next = Object.assign({}, settings);
     if (t.name === 'reminderStyle') next.reminderStyle = t.value;
+    else if (t.name === 'reclaimMode') next.reclaimMode = t.value;
     else if (t.name === 'soundEffects') { next.soundEffects = t.checked; if (t.checked) Sfx.play('chime', { force: true }); }
     else if (t.name === 'safeSearch') next.safeSearch = t.checked;
     else if (FIELDS.includes(t.name)) next[t.name] = t.type === 'number' ? Number(t.value) : t.value;

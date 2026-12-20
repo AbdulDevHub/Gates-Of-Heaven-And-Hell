@@ -18,6 +18,7 @@ Manifest V3 Chrome extension (v2.1.0) that blocks sites with `declarativeNetRequ
 - Verify: `node --test`
 - That finds `tests/*.test.js`; `tests/syntax.test.js` runs `node --check` on every script. Keep Verify shell-neutral (the stop hook runs it via cmd.exe).
 - Browser behaviour can be driven with Playwright's bundled Chromium and `--load-extension` (branded Chrome ignores that flag).
+- UI checks and screenshots: `node dev/serve.mjs` → http://localhost:5178/pages/options.html (also popup/pause/blocked). It injects `dev/chrome-stub.js`, a fake `chrome` API with neutral demo rules and stats in memory. Agents must use this, never the maintainer's real extension data (it's personal). Keep the stub's data neutral.
 
 ## Conventions & constraints
 - `scripts/background.js` is an ephemeral MV3 service worker: no in-memory state, persist in `chrome.storage.local`, timers via `chrome.alarms` only (`lock:<id>`, `pauseCountdown:<id>`, `pauseResume:<id>`, `schedule:next`, `cooldownSettle`, `pauseSessionHeartbeat`).
@@ -35,7 +36,7 @@ Manifest V3 Chrome extension (v2.1.0) that blocks sites with `declarativeNetRequ
 - No visible countdowns on gates (the reflection wait and the 5 s opening show no numbers or filling ring).
 - Sounds: `scripts/sfx.js` (`Sfx.play(name)`) synthesizes everything with Web Audio; no audio files. Honour `settings.soundEffects`.
 - Stats clearing goes through the worker's `CLEAR_STATS` (on `statsChain`) and `SH.clearStats`, which undoes events using `stats.log` (last 2 days, with undo info). Any new stat field must be undone there too.
-- Fonts: Space Grotesk (headings), Inter (body), IBM Plex Mono (domains). No serif.
+- Fonts: Oswald (headings, big numbers), Inter (body), IBM Plex Mono (domains). No serif.
 
 ## Boundaries
 - Never commit `bookOfLinks.jsonc` or `bookOfLinks.export*.jsonc` (personal rule lists).

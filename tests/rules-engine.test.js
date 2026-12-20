@@ -317,3 +317,13 @@ test('safeSearch defaults on and round-trips when turned off', () => {
   const text = S.serializeRuleBook({ blocked: [], pauseAndThink: [], excluded: [] }, { safeSearch: false }, 0);
   assert.equal(S.importableSettings(S.parseRuleBook(text).settings).safeSearch, false);
 });
+
+test('time reclaimed per gate: auto from pass time, 20 min default, fixed override', () => {
+  const day = (passMinutes, goThroughs) => ({ blocked: 0, paused: 0, walkAways: 0, goThroughs, rulePauses: 0, passMinutes });
+  assert.deepEqual(S.reclaimPerGate(null, {}), { minutes: 20, source: 'default' });
+  const stats = { days: { '2026-12-01': day(30, 2), '2026-12-02': day(0, 5), '2026-12-03': day(15, 1) } };
+  assert.deepEqual(S.reclaimPerGate(stats, {}), { minutes: 15, source: 'auto' }); // 45 min / 3 passes
+  assert.deepEqual(S.reclaimPerGate(stats, { reclaimMode: 'fixed', minutesPerGate: 7 }), { minutes: 7, source: 'fixed' });
+  assert.equal(S.mergeSettings({ reclaimMode: 'weird' }).reclaimMode, 'auto');
+  assert.equal(S.importableSettings({ reclaimMode: 'fixed' }).reclaimMode, 'fixed');
+});

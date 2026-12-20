@@ -21,6 +21,7 @@ Most website blockers fail because turning them off takes one click in a weak mo
 - **Turning a block off** means writing why, waiting through a cooldown (30 minutes by default) and confirming again. You choose how long the pause lasts and it resumes on its own. Rules can also be **locked** until Friday evening so they can't be touched at all.
 - **Walking away** (the button, or just closing the tab) counts as a gate held. **Every rule keeps its own streak**, shown right on its gate, so one slip on one site doesn't wipe the rest. The Journey tab digs into a year of data.
 - **Exceptions** (one useful page on a blocked site) always win.
+- **The Rule Book** shows one list at a time (Blocked, Pause & Think, Exceptions) across the full width, two rules per row, with Settings laid out in three columns.
 - **Google results are filtered**: SafeSearch is switched on before the search page loads, so there's nothing to click. It's on by default and can be turned off in Settings.
 
 Everything lives in Chrome's local storage on your machine. No accounts, no servers, no tracking.
@@ -40,7 +41,7 @@ Everything lives in Chrome's local storage on your machine. No accounts, no serv
 - 🧪 **URL tester**: paste a link and see whether it will be gated, by which rule, and why it isn't when it isn't.
 - 🩺 **Rule health checks**: catches rules that won't do what you meant (a label typed into the substring box, duplicates, rules an exception always overrides) with one-click fixes.
 - ➕ **Quick add**: add many words to an existing site (like `google.com/search`) at once, comma-separated.
-- 🧭 **Toolbar popup**: this page's status, "Block" or "Pause & Think" for the whole site or just part of it (one YouTube channel, one subreddit), live pass timers with **End pass**.
+- 🧭 **Toolbar popup**: this page's status, "Block" or "Pause & Think" for the whole site or just part of it (one YouTube channel, one subreddit), live pass timers with **End pass**, and a gear to open the Rule Book.
 - 📈 **Journey dashboard**: per-rule streaks in a sortable table, a year calendar, a weekday × hour heatmap of when gates hit, the Pause & Think funnel, time spent on passes and week-over-week change. Today's slips stay hidden so one slip doesn't snowball. Clear the last hour, today or all time when you need a fresh start.
 - ⏱️ **Per-site timings**: any rule can have its own wait, pass length or (for Blocked rules) pause cooldown.
 - 🔍 **Search engine aware**: Google search rules match only your search text, not Google's tracking parameters, and only at the start of a word (so a short word can't fire inside "object"). YouTube searches are caught before the results page flashes.
@@ -161,7 +162,7 @@ Check your changes:
 node --test   # unit tests + syntax check of every script
 ```
 
-Then reload the extension in `chrome://extensions` to try it out. See [`context/ARCHITECTURE.md`](context/ARCHITECTURE.md) for how it fits together.
+Then reload the extension in `chrome://extensions` to try it out. To work on the pages' look without touching your own rules, run `node dev/serve.mjs` and open http://localhost:5178/pages/options.html: it uses made-up demo rules and stats held in memory. See [`context/ARCHITECTURE.md`](context/ARCHITECTURE.md) for how it fits together.
 
 ### Tech Stack
 
@@ -180,6 +181,7 @@ scripts/shared.js        pure settings, timers, stats and JSONC helpers
 scripts/*.js             page controllers, reminder packs, Heaven transition, synthesized sounds
 styles/                  one stylesheet per page plus heaven.css
 tests/                   node --test unit tests
+dev/                     demo server + fake chrome API with neutral data (for UI work and screenshots)
 context/                 architecture, UI tokens and progress notes
 ```
 

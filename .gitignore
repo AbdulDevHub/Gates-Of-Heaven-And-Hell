@@ -18,3 +18,6 @@ bookOfLinks.jsonc
 
 # Chrome writes this when it indexes the static DNR ruleset
 _metadata/
+
+# Playwright MCP output (screenshots, snapshots)
+.playwright-mcp/
